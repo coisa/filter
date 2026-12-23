@@ -40,7 +40,7 @@ final class VarDefinitionFilter implements FilterInterface
      */
     public function filter(iterable $input): iterable
     {
-        $data = \iterator_to_array($input);
+        $data = \is_array($input) ? $input : \iterator_to_array($input);
 
         return \filter_var_array($data, $this->definition);
     }
