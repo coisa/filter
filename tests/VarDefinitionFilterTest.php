@@ -2,6 +2,7 @@
 
 namespace CoiSA\Filter;
 
+use ArrayIterator;
 use PHPUnit\Framework\TestCase;
 
 final class VarDefinitionFilterTest extends TestCase
@@ -14,7 +15,7 @@ final class VarDefinitionFilterTest extends TestCase
             yield from $input;
         };
 
-        foreach ([$input, new \ArrayIterator($input), $generator()] as $data) {
+        foreach ([$input, new ArrayIterator($input), $generator()] as $data) {
             self::assertSame(['count' => 42], $filter->filter($data));
         }
 
